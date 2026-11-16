@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { authorStats, getAllLivePosts } from '../../lib/ai-content';
+import { breadcrumbSchema, profilePageSchema, authorUrl } from '../../lib/schema';
+
+const { slug } = Astro.params;
+const authors = await authorStats();
+const author = authors.find((a) => a.slug === slug);
+if (!author) return Astro.redirect('/authors');
+
+const posts = (await getAllLivePosts()).filter((p) => p.author === author.name);
+const recent = posts.slice(0, 40);
+
+function formatDate(d: Date) {
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+const structuredData = [
+  breadcrumbSchema([
+    { name: 'Home', url: '/spring' },
+    { name: 'Authors', url: '/authors' },
+    { name: author.name, url: authorUrl(author.name) },
+  ]),
+  profilePageSchema(author.name, author.topics),
+];
+---
+<Layout
+  title={`${author.name}, Contributing Writer | The Second Spring`}
+  description={`${author.name} has written ${author.count} articles for The Second Spring on ${author.topics.slice(0, 4).join(', ')}.`}
+  structuredData={structuredData}
+>
+  <main class="author-page">
+    <div class="author-container">
+      <a href="/authors" class="back">← All authors</a>
+      <h1>{author.name}</h1>
+      <p class="role">Contributing writer, The Second Spring</p>
+      <p class="bio">
+        {author.name} writes for {author.verticals.join(', ')}. {author.count} articles so far, mostly on {author.topics.slice(0, 5).join(', ')}.
+        Articles are general educational information, not personal medical advice. For decisions about your own health, speak to a qualified doctor.
+      </p>
+
+      <h2>Recent articles</h2>
+      <ul class="post-list">
+        {recent.map((p) => (
+          <li>
+            <a href={`${p.vertical.blogPath}/${p.slug}`}>{p.title}</a>
+            <span class="post-meta">{p.vertical.name} · <time datetime={p.pubDate.toISOString()}>{formatDate(p.pubDate)}</time></span>
+          </li>
+        ))}
+      </ul>
+      {posts.length > recent.length && (
+        <p class="more">Showing the latest {recent.length} of {posts.length} articles.</p>
+      )}
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .author-page { background: var(--cream-mid, #FDF0F3); min-height: 60vh; padding: 4rem 1.25rem; }
+  .author-container { max-width: 740px; margin: 0 auto; }
+  .back { font-size: .88rem; color: var(--green-dark, #B85268); text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  h1 { font-size: 2rem; font-weight: 800; color: var(--text, #2B2226); margin: 1rem 0 .25rem; }
+  .role { font-size: .95rem; font-weight: 600; color: var(--green-dark, #B85268); margin-bottom: 1rem; }
+  .bio { font-size: 1rem; line-height: 1.75; color: var(--text-secondary, #5C4850); margin-bottom: 2rem; }
+  h2 { font-size: 1.15rem; font-weight: 700; color: var(--text, #2B2226); margin-bottom: .75rem; }
+  .post-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+  .post-list li { background: #fff; border: 1px solid var(--border, #F5DEE4); border-radius: var(--radius-sm, 8px); padding: .8rem 1rem; display: flex; flex-direction: column; gap: .2rem; }
+  .post-list a { font-weight: 600; color: var(--text, #2B2226); text-decoration: none; }
+  .post-list a:hover { color: var(--green-dark, #B85268); text-decoration: underline; }
+  .post-meta { font-size: .8rem; color: var(--text-muted, #8C7278); }
+  .more { font-size: .88rem; color: var(--text-muted, #8C7278); margin-top: 1rem; }
+</style>

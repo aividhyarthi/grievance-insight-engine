@@ -1,5 +1,51 @@
+# Everyone is welcome: search engines, AI assistants and AI search.
+# Only the JSON/API endpoints are off limits; every article, guide and the
+# machine-readable files (/llms.txt, /llms-full.txt, /*.md, /rss.xml) are open.
 User-agent: *
+Disallow: /api/
 Allow: /
 
+# Search engines
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Googlebot-News
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: YandexBot
+User-agent: Baiduspider
+User-agent: Slurp
+Disallow: /api/
+Allow: /
+
+# AI assistants, AI search and AI training crawlers
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: Google-CloudVertexBot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: CCBot
+User-agent: cohere-ai
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: YouBot
+User-agent: Diffbot
+User-agent: Bytespider
+Disallow: /api/
+Allow: /
+
+Sitemap: https://www.thesecondspring.org/sitemap-index.xml
 Sitemap: https://www.thesecondspring.org/sitemap.xml
 Sitemap: https://www.thesecondspring.org/news-sitemap.xml
