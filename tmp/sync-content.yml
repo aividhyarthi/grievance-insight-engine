@@ -82,21 +82,6 @@ jobs:
           cp "$SRC/ss-sitemap.ts"                        "src/pages/sitemap.xml.ts"
           cp "$SRC/ss-news-sitemap.ts"                    "src/pages/news-sitemap.xml.ts"
 
-      - name: Copy AI-engine surfaces (schema, llms.txt, .md twins, sitemap index, RSS, authors)
-        run: |
-          mkdir -p src/lib src/pages/authors src/pages/wind/blog src/pages/longevity/blog
-          cp "$SRC/ss-schema.ts"                         "src/lib/schema.ts"
-          cp "$SRC/ss-ai-content.ts"                     "src/lib/ai-content.ts"
-          cp "$SRC/ss-llms.txt.ts"                       "src/pages/llms.txt.ts"
-          cp "$SRC/ss-llms-full.txt.ts"                  "src/pages/llms-full.txt.ts"
-          cp "$SRC/ss-rss.xml.ts"                        "src/pages/rss.xml.ts"
-          cp "$SRC/ss-sitemap-index.xml.ts"              "src/pages/sitemap-index.xml.ts"
-          cp "$SRC/ss-authors-index.astro"               "src/pages/authors/index.astro"
-          cp "$SRC/ss-authors-slug.astro"                "src/pages/authors/[slug].astro"
-          cp "$SRC/ss-md-blog.ts"                        "src/pages/blog/[slug].md.ts"
-          cp "$SRC/ss-md-wind-blog.ts"                   "src/pages/wind/blog/[slug].md.ts"
-          cp "$SRC/ss-md-longevity-blog.ts"              "src/pages/longevity/blog/[slug].md.ts"
-
       - name: Copy Second Wind + Longevity guide pages
         run: |
           mkdir -p src/pages/wind/guide src/pages/longevity/guide
@@ -236,17 +221,6 @@ jobs:
             src/pages/blog/index.astro
             src/pages/sitemap.xml.ts
             src/pages/news-sitemap.xml.ts
-            src/lib/schema.ts
-            src/lib/ai-content.ts
-            src/pages/llms.txt.ts
-            src/pages/llms-full.txt.ts
-            src/pages/rss.xml.ts
-            src/pages/sitemap-index.xml.ts
-            src/pages/authors/index.astro
-            "src/pages/authors/[slug].astro"
-            "src/pages/blog/[slug].md.ts"
-            "src/pages/wind/blog/[slug].md.ts"
-            "src/pages/longevity/blog/[slug].md.ts"
             src/pages/chat.astro
             src/pages/api/chat.ts
             src/pages/voices/index.astro

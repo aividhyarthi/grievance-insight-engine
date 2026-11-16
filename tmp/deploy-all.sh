@@ -118,23 +118,6 @@ cp "$SRC/ss-page-blog-index.astro"             "src/pages/blog/index.astro"
 cp "$SRC/ss-sitemap.ts"                        "src/pages/sitemap.xml.ts"
 cp "$SRC/ss-news-sitemap.ts"                    "src/pages/news-sitemap.xml.ts"
 
-# 2g. AI-engine surfaces: shared schema helpers, llms.txt, llms-full.txt, per-article
-# .md twins, sitemap index, RSS, and author profile pages.
-echo "→ AI/AEO surfaces (schema, llms.txt, .md twins, sitemap index, RSS, authors)..."
-mkdir -p src/lib src/pages/authors
-cp "$SRC/ss-schema.ts"                         "src/lib/schema.ts"
-cp "$SRC/ss-ai-content.ts"                     "src/lib/ai-content.ts"
-cp "$SRC/ss-llms.txt.ts"                       "src/pages/llms.txt.ts"
-cp "$SRC/ss-llms-full.txt.ts"                  "src/pages/llms-full.txt.ts"
-cp "$SRC/ss-rss.xml.ts"                        "src/pages/rss.xml.ts"
-cp "$SRC/ss-sitemap-index.xml.ts"              "src/pages/sitemap-index.xml.ts"
-cp "$SRC/ss-authors-index.astro"               "src/pages/authors/index.astro"
-cp "$SRC/ss-authors-slug.astro"                "src/pages/authors/[slug].astro"
-cp "$SRC/ss-md-blog.ts"                        "src/pages/blog/[slug].md.ts"
-mkdir -p src/pages/wind/blog src/pages/longevity/blog
-cp "$SRC/ss-md-wind-blog.ts"                   "src/pages/wind/blog/[slug].md.ts"
-cp "$SRC/ss-md-longevity-blog.ts"              "src/pages/longevity/blog/[slug].md.ts"
-
 # 2f. Chat removed for now (costs API credits per message, unpredictable
 # under paid marketing traffic). Source kept in staging as ss-chat.astro /
 # ss-chat-api.ts in case it comes back later.
