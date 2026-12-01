@@ -1863,3 +1863,36 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .ai-home__card h3 { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
 .ai-home__card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.65; }
 .ai-home__cta { text-align: center; margin-top: 40px; }
+
+/* ===== Services dropdown ===== */
+.nav__dropdown { position: relative; display: flex; align-items: center; }
+.nav__dd-toggle::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.nav__dd-menu {
+  position: absolute; top: 100%; left: -16px; min-width: 250px; padding: 10px 0;
+  background: #FFFFFF; border: 1px solid #EBEBEB; border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease, visibility .18s;
+  z-index: 1001;
+}
+.nav__dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 18px; } /* hover bridge */
+.nav__dropdown:hover .nav__dd-menu,
+.nav__dropdown:focus-within .nav__dd-menu { opacity: 1; visibility: visible; transform: translateY(18px); }
+.nav__links .nav__dd-menu a {
+  display: block; padding: 10px 20px; color: #111111; text-transform: none; letter-spacing: 0; font-size: 0.9rem; font-weight: 500;
+}
+.nav__links .nav__dd-menu a:hover { background: #F5F5F5; color: #111111; }
+@media (max-width: 768px) {
+  .nav__links.open { align-items: stretch; }
+  .nav__links.open > a, .nav__links.open .nav__dd-toggle { text-align: left; }
+  .nav__dropdown { display: block; }
+  .nav__dropdown::before { display: none; }
+  .nav__dd-toggle::after { display: none; }
+  .nav__dd-menu, .nav__dropdown:hover .nav__dd-menu, .nav__dropdown:focus-within .nav__dd-menu {
+    position: static; opacity: 1; visibility: visible; transform: none; min-width: 0; padding: 0 0 6px 16px;
+    background: transparent; border: none; box-shadow: none; border-radius: 0;
+  }
+  .nav__links.open .nav__dd-menu a, .nav--light .nav__links.open .nav__dd-menu a {
+    font-size: 0.9rem !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important;
+    padding: 11px 0 !important; border-bottom: none !important; color: rgba(255,255,255,0.6) !important;
+  }
+  .nav__links.open .nav__dd-menu a:hover { background: transparent; color: #FFFFFF !important; }
+}
