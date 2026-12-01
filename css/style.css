@@ -1853,3 +1853,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 
 /* ===== AI CHAT WIDGET ===== */
+
+/* ===== AI at AppStudioX (homepage) ===== */
+.ai-home__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+@media (max-width: 900px) { .ai-home__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .ai-home__grid { grid-template-columns: 1fr; } }
+.ai-home__card { display: block; background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 28px 24px; transition: transform .2s ease, box-shadow .2s ease; }
+.ai-home__card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+.ai-home__card h3 { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+.ai-home__card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.65; }
+.ai-home__cta { text-align: center; margin-top: 40px; }
